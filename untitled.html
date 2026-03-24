@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Issouf Aly Nassuir | Portfolio</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        /* THEMES : DARK & LIGHT (based on drapeau malagasy) */
+        :root {
+            --bg-primary: #f9f9f9;
+            --bg-secondary: #ffffff;
+            --text-primary: #1e1e2f;
+            --text-secondary: #2d2d3a;
+            --card-bg: rgba(255,255,255,0.8);
+            --shadow: 0 8px 20px rgba(0,0,0,0.05);
+            --border: #e0e0e0;
+            --btn-bg: #f0f0f0;
+            --red-mada: #FC3E3E;
+            --green-mada: #00A551;
+            --white-mada: #FFFFFF;
+        }
+
+        body.dark {
+            --bg-primary: #0a0a12;
+            --bg-secondary: #11111c;
+            --text-primary: #f0f0f0;
+            --text-secondary: #c0c0d0;
+            --card-bg: rgba(20,20,35,0.8);
+            --shadow: 0 8px 20px rgba(0,0,0,0.3);
+            --border: #2a2a3a;
+            --btn-bg: #252535;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        /* animated gradient background + particles effect */
+        .bg-animate {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: radial-gradient(circle at 20% 30%, rgba(252,62,62,0.08) 0%, rgba(0,165,81,0.05) 60%, rgba(255,255,255,0) 100%);
+        }
+        body.dark .bg-animate {
+            background: radial-gradient(circle at 70% 80%, rgba(252,62,62,0.15) 0%, rgba(0,165,81,0.1) 50%, rgba(10,10,18,1) 90%);
+        }
+
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: var(--red-mada);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: floatParticle linear infinite;
+        }
+        body.dark .particle {
+            opacity: 0.3;
+            background: var(--green-mada);
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.4; }
+            80% { opacity: 0.4; }
+            100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* container principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* toggle dark/light */
+        .theme-toggle {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 40px;
+            padding: 0.6rem 1rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            z-index: 100;
+            transition: 0.2s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .theme-toggle i {
+            font-size: 1.2rem;
+            color: var(--red-mada);
+        }
+
+        /* profile card */
+        .profile-card {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 3rem;
+        }
+        .avatar-3d {
+            flex: 1;
+            min-width: 220px;
+            text-align: center;
+            perspective: 800px;
+        }
+        .avatar-img {
+            width: 220px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--red-mada);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+            transition: transform 0.4s ease;
+            animation: subtleFloat 3s infinite ease-in-out;
+        }
+        .avatar-img:hover {
+            transform: rotateY(12deg) rotateX(6deg) scale(1.02);
+        }
+        @keyframes subtleFloat {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .intro {
+            flex: 2;
+        }
+        .intro h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--red-mada), var(--green-mada));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .title-3d {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin: 0.5rem 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            display: inline-block;
+            animation: textGlitch 3s infinite;
+        }
+        @keyframes textGlitch {
+            0%,100%{ text-shadow: 2px 0 0 var(--red-mada), -2px 0 0 var(--green-mada);}
+            25%{ text-shadow: -3px 0 0 var(--red-mada), 3px 0 0 var(--green-mada);}
+            50%{ text-shadow: 3px 0 0 var(--red-mada), -3px 0 0 var(--green-mada);}
+        }
+        .desc {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        .contact-buttons {
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--btn-bg);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-wa {
+            background: #25D366;
+            color: white;
+            border: none;
+        }
+        .btn-mail {
+            background: var(--red-mada);
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(0.96);
+            box-shadow: 0 12px 18px rgba(0,0,0,0.1);
+        }
+
+        /* sections */
+        .section-title {
+            font-size: 2rem;
+            margin: 2.5rem 0 1rem 0;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--red-mada), var(--green-mada));
+            border-radius: 3px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+        .skill-badge {
+            background: var(--card-bg);
+            backdrop-filter: blur(4px);
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+        .skill-badge:hover {
+            transform: scale(1.05);
+            border-color: var(--red-mada);
+            box-shadow: 0 0 8px var(--red-mada);
+        }
+
+        .diploma-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 1.8rem 0;
+        }
+        .diploma-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 28px;
+            padding: 1.4rem 1.8rem;
+            flex: 1;
+            min-width: 180px;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+        .diploma-card:hover {
+            transform: translateY(-8px) rotateX(3deg);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.2);
+        }
+        .diploma-count {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--red-mada), var(--green-mada));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* 3D text effect */
+        .text-3d-effect {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 2rem 0 1rem;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            transform-style: preserve-3d;
+            animation: rotateWord 4s infinite alternate;
+        }
+        @keyframes rotateWord {
+            0% { transform: rotateX(0deg) rotateY(0deg); letter-spacing: 2px; }
+            100% { transform: rotateX(5deg) rotateY(8deg); letter-spacing: 6px; text-shadow: 6px 6px 12px rgba(0,0,0,0.2);}
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 700px) {
+            .profile-card { flex-direction: column; text-align: center; }
+            .intro h1 { font-size: 2rem; }
+            .contact-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg-animate"></div>
+<div class="particles" id="particles-js"></div>
+
+<div class="theme-toggle" id="themeToggle">
+    <i class="fas fa-sun" id="lightIcon"></i> / <i class="fas fa-moon" id="darkIcon"></i>
+    <span>Dark/Light</span>
+</div>
+
+<div class="container">
+    <!-- section profile -->
+    <div class="profile-card">
+        <div class="avatar-3d">
+            <!-- Remplacer 'votre-photo.jpg' par le chemin de ton image réelle -->
+            <img class="avatar-img" src="https://i.postimg.cc/pX61ykPR/file-0000000020fc71fdb8e90e6469a7e9c0.png" alt="Issouf Aly Nassuir">
+            <p style="margin-top: 10px; font-size: 0.8rem; opacity:0.7;"><i class="fas fa-camera"></i> Issouf Aly</p>
+        </div>
+        <div class="intro">
+            <h1>Issouf Aly Nassuir</h1>
+            <div class="title-3d">⚡ Full Stack DEV | IT Cybersécurité ⚡</div>
+            <div class="desc">
+                Passionné par le développement full-stack et la sécurité informatique. Freelance expérimenté, je crée des solutions robustes et innovantes. 
+                Actuellement à la recherche de nouvelles opportunités pour booster vos projets digitaux avec une approche sécurisée.
+            </div>
+            <div class="contact-buttons">
+                <a href="https://wa.me/261379063040" class="btn btn-wa" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                <a href="mailto:Issoufalynassuir@yahoo.com" class="btn btn-mail"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <div>
+        <h2 class="section-title">💻 Compétences techniques</h2>
+        <div class="skills-grid">
+            <span class="skill-badge">HTML5/CSS3</span>
+            <span class="skill-badge">JavaScript (ES6+)</span>
+            <span class="skill-badge">Angular</span>
+            <span class="skill-badge">React</span>
+            <span class="skill-badge">Node.js</span>
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">Figma</span>
+            <span class="skill-badge">Cybersécurité</span>
+            <span class="skill-badge">UI/UX Design</span>
+        </div>
+    </div>
+
+    <!-- Diplômes avec effet 3D -->
+    <div>
+        <h2 class="section-title">🎓 Diplômes & Certifications</h2>
+        <div class="diploma-container">
+            <div class="diploma-card">
+                <div class="diploma-count">3</div>
+                <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--red-mada);"></i>
+                <h3>Cybersécurité</h3>
+                <p>Certifications avancées en sécurité offensive, défense réseau et audit</p>
+            </div>
+            <div class="diploma-card">
+                <div class="diploma-count">4</div>
+                <i class="fas fa-code" style="font-size: 2rem; color: var(--green-mada);"></i>
+                <h3>Full Stack Dev</h3>
+                <p>Diplômes spécialisés frontend, backend, architecture cloud & bases de données</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Expérience freelance + text 3D animé -->
+    <div class="text-3d-effect">
+        🔥 Freelance 🔥
+    </div>
+    <div style="background: var(--card-bg); backdrop-filter: blur(8px); border-radius: 32px; padding: 1.6rem; border:1px solid var(--border); margin: 1rem 0;">
+        <p style="font-size: 1.1rem; line-height: 1.5;">
+            <i class="fas fa-briefcase" style="margin-right: 12px; color: var(--red-mada);"></i>
+            <strong>Expérience Freelance :</strong> Plusieurs projets web & applications pour des clients variés (développement sur-mesure, audit sécurité, maintenance). 
+            Bien que je n’aie pas encore de projet personnel majeur à exposer, mon expertise technique et mon sérieux professionnel sont mes atouts principaux. 
+            <strong>Prêt à collaborer pour des missions innovantes !</strong>
+        </p>
+    </div>
+
+    <!-- Petit rappel des couleurs Malagasy et appel à action -->
+    <div style="display: flex; justify-content: center; gap: 1.5rem; margin: 2rem 0;">
+        <span style="background: #FC3E3E; width: 40px; height: 40px; border-radius: 50%; display: inline-block;"></span>
+        <span style="background: #00A551; width: 40px; height: 40px; border-radius: 50%; display: inline-block;"></span>
+        <span style="background: #FFFFFF; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #ccc; display: inline-block;"></span>
+    </div>
+    <div style="text-align: center; margin: 2rem 0;">
+        <a href="https://wa.me/261379063040" class="btn btn-wa" style="padding: 1rem 2rem; font-size: 1.2rem;"><i class="fab fa-whatsapp"></i> Hifandray amiko izao !</a>
+        <p style="margin-top: 1rem;">📞 +261 37 90 63 040 | 📧 Issoufalynassuir@yahoo.com</p>
+    </div>
+    <footer>
+        <p>© 2025 Issouf Aly Nassuir — Portfolio animé | Full Stack & Cybersécurité | Drapeau Malagasy ❤️💚🤍</p>
+    </footer>
+</div>
+
+<script>
+    // Dark/Light mode toggle
+    const toggleBtn = document.getElementById('themeToggle');
+    toggleBtn.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        updateIcons();
+    });
+    function updateIcons() {
+        const isDark = document.body.classList.contains('dark');
+        // just a visual for fun
+    }
+    updateIcons();
+
+    // Génération des particules dynamiques (background mihetsika)
+    function createParticles() {
+        const container = document.getElementById('particles-js');
+        container.innerHTML = '';
+        const particleCount = 40;
+        for(let i = 0; i < particleCount; i++) {
+            let particle = document.createElement('div');
+            particle.classList.add('particle');
+            let size = Math.random() * 12 + 4;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDuration = Math.random() * 12 + 5 + 's';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            particle.style.background = Math.random() > 0.6 ? '#FC3E3E' : '#00A551';
+            container.appendChild(particle);
+        }
+    }
+    createParticles();
+    // recréer quand resize ?
+    window.addEventListener('resize', () => createParticles());
+
+    // Petit effet console
+    console.log("Portfolio Issouf Aly Nassuir — mandeha tsara ✅");
+</script>
+</body>
+</html>
